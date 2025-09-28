@@ -66,6 +66,11 @@ RUN MIX_ENV=test mix deps.get && MIX_ENV=test mix deps.compile
 
 COPY . ./
 
+# Cleanup so that non-root can write there.
+RUN rm -r /tmp/*
+# Allow yt-dlp to update itself.
+RUN chmod -R a+w /usr/local/bin
+
 # Gives us iex shell history
 ENV ERL_AFLAGS="-kernel shell_history enabled"
 

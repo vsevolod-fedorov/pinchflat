@@ -2,6 +2,9 @@
 
 set -e
 
+# Elixir .mix and .hex directories goes here. By default they got to root (/), but for non-root user it's not writable.
+export HOME=/app
+
 echo "\nInstalling Elixir deps..."
 mix deps.get
 
